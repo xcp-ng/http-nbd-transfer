@@ -385,8 +385,17 @@ def make_request_handler(  # noqa: C901
                         raise Exception("Inconsistent values between chunked data and content range size!")
                 else:
                     content_length = self.headers.get("Content-Length")
-                    if content_length is None or int(content_length) != size:
-                        raise Exception(f"Content length `{content_length}` doesn't match content range size {size}!")
+                    if content_length is None:
+                        raise Exception("Missing content length!")
+
+                    try:
+                        length = int(content_length)
+                    except ValueError as e:
+                        raise Exception(f"Invalid content length, not an integer: `{content_length}`.") from e
+
+                    if length != size:
+                        raise Exception(f"Content length {length} doesn't match content range size {size}!")
+
                     chunk = self.rfile.read(size)
                     if len(chunk) < size:
                         raise Exception("Truncated chunk!")
