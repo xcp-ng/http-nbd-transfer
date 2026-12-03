@@ -1,6 +1,6 @@
 CC = gcc
 
-CFLAGS = \
+PLUGIN_CFLAGS += \
 	--std=gnu99 \
 	-Wall \
 	-Wcast-align \
@@ -14,7 +14,7 @@ CFLAGS = \
 	-Wuninitialized \
 	-Wlogical-op
 
-LDFLAGS = -lcurl
+LDLIBS += -lcurl
 
 ifeq ($(PREFIX),)
 	PREFIX := /usr/local
@@ -24,7 +24,7 @@ endif
 all: nbdkit-multi-http-plugin.so
 
 nbdkit-multi-http-plugin.so:
-	$(CC) $(CFLAGS) -fPIC -shared nbdkit-multi-http-plugin.c -o $@ $(LDFLAGS)
+	$(CC) ${PLUGIN_CFLAGS} $(CFLAGS) -fPIC -shared nbdkit-multi-http-plugin.c -o $@ $(LDFLAGS) ${LDLIBS}
 
 install: nbdkit-multi-http-plugin.so
 	mkdir -p $(DESTDIR)$(PREFIX)/lib64/nbdkit/plugins/
