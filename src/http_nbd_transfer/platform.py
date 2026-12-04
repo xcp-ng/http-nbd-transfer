@@ -158,7 +158,9 @@ def get_exec_path(default: str, by_os_id: Mapping[str, str]) -> str:
 
 EXEC_PATH_DMESG: Final = get_exec_path("/usr/bin/dmesg", {})
 EXEC_PATH_DRBDSETUP: Final = get_exec_path("/usr/sbin/drbdsetup", {})
-EXEC_PATH_LSOF: Final = get_exec_path("/usr/sbin/lsof", {"debian": "/usr/bin/lsof"})
+EXEC_PATH_LSOF: Final = get_exec_path("/usr/bin/lsof", { # XCP-ng 9.x.
+    "xenenterprise<8.99": "/usr/sbin/lsof" # XCP-ng 8.x.
+})
 EXEC_PATH_MODPROBE: Final = get_exec_path("/usr/sbin/modprobe", {})
 EXEC_PATH_NBD_CLIENT: Final = get_exec_path("/usr/sbin/nbd-client", {})
 EXEC_PATH_NBDKIT: Final = get_exec_path("/usr/sbin/nbdkit", {"debian": "/usr/bin/nbdkit"})
